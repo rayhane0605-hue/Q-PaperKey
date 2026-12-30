@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: q-paperkey
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port=$PORT --server.address=0.0.0.0
+    envVars:
+      - key: QPAPERKEY_MODE
+        value: DEMO
+      - key: QPAPERKEY_MATCH_THRESHOLD
+        value: "0.82"
+      - key: QPAPERKEY_INCONCLUSIVE_LOW
+        value: "0.65"
+      - key: QPAPERKEY_MAX_UPLOAD_MB
+        value: "15"
+      # أضف المفاتيح عبر لوحة Render السرية (sync: false)
+      - key: QPAPERKEY_PUBLIC_KEY_PEM
+        sync: false
+      - key: QPAPERKEY_PRIVATE_KEY_PEM
+        sync: false
